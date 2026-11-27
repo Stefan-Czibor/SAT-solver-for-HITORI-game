@@ -38,27 +38,28 @@ Each variable is an integer
 - $Level(i, j, l)$ has ID's $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^2 \cdot(n^2 + 1)$
 
 #### Rules
+First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
+
 - **One number in each row and column:**
-$\forall i, j, k \in \{1 \dots \}, j \ne k: a_{i, j} = a_{i, k} \implies (\neg White(i, j) \lor \neg White(i, k))
-\land a_{j, i} = a_{k, i} \implies (\neg White(j, i) \lor \neg White(k, i))$
+$\bigwedge_{\substack{c \ne c' \\ c, c' \text{ in the same row or column} \\ a_c = a_{c'}}} (\neg White_c \lor \neg White_{c'})$
 
 - **No neighbouring black cells:**
-$\forall (i_1, j_1), (i_2, j_2) \in \{1 \dots n\}^2: |i_1 - i_2| + |j_1 - j_2| = 1 : White(i_1, j_1) \lor White(i_2, j_2)$
+$\bigwedge_{\substack {c \ne c',\\ c' \in N(c)}} (White_c \lor White_{c'})$
 
 - **Connectivity:**
-Exactly one cells is on level zero and every other cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$
+Exactly one cells is on level zero and every other cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
 
     - At least one cell on level 0:
     $\bigvee_{c \in C} Level_{c, 0}$
 
     - At most one cell on level 0:
-    $\forall c, c' \in C, c \ne c':\ Level_{c, 0} \lor Level_{c', 0}$
+     $\bigwedge_{c \ne c'} (\neg Level_{c,0} \lor \neg Level_{c',0})$
 
     - Only white cells can be on a level:
-    $\forall c \in C, \forall \  l \in \{0 \dots max\_level \}: \neg Level_{c, l} \  \lor \ White_c$
+    $\bigwedge_{c \in C} \bigwedge_{l=0}^{max\_level} (\neg Level_{c,l} \lor White_c)$
 
     - Every white cell is on at least one level:
-    $\forall c \in C: \ \neg White_c \lor \bigvee_{l=0}^{max\_level} L_{c, l}$
+    $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_{c,l}\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $\forall c, c' \in C, c \ne c', \forall l \in \{0 \dots max\_level\}: \neg Level_{c, l} \lor \bigvee_{c' \in C} Level_{c', l-1}$ 
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N(c)} Level_{c',l-1}\right)$
