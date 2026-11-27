@@ -62,4 +62,17 @@ Exactly one cells is on level zero and every other cell on level $l$ must have a
     $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_{c,l}\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N(c)} Level_{c',l-1}\right)$
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N(c)} Level_{c',l-1}\right$
+
+### User documentation
+
+Basic usage:
+```python3 src/main.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-p {0,1}]```
+
+Command-line options:
+* `-h, --help` : Show a help message and exit.
+* `-i INPUT, --input INPUT` : The instance file. Default: "input.in".
+* `-o OUTPUT, --output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula).
+* `-s SOLVER, --solver SOLVER` : The SAT solver to be used.
+* `-v {0,1}, --verb {0,1}` :  Verbosity of the SAT solver used.
+* `-p {0, 1} --print_variables {0, 1}` : Print out the variables `1` or not `0`.
