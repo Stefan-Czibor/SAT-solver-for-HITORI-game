@@ -45,7 +45,7 @@ The problem is encoded using two sets of variables:
 
 Each variable is an integer
 - $White_c$ has IDs $1 \dots n^2$
-- $Level_{c, l}$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^4$
+- $Level_{c, l}$ has IDs $n^2 + 1 \dots n² + (max\_level+1)·n² = n^4 + n^2$
 
 #### Rules
 First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
