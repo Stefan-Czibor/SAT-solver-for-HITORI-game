@@ -99,7 +99,16 @@ Experiments were run on Apple Macbook Air M5 10-core CPU, 10-core GPU, 24GB Unif
 
 Each solvable and unsolvable instance differs by only one cell.
 
-![A table for each instance's runtime](Runtime.pdf)
+| X | Size | Time – Unsolvable [s] | Time – Solvable [s] |
+| :---: | :---: | :---: | :---: |
+| 1 | $3 \times 3$ | 0.003 | 0.004 |
+| 2 | $4 \times 4$ | 0.005 | 0.006 |
+| 3 | $6 \times 6$ | 0.016 | 0.018 |
+| 4 | $10 \times 10$ | 0.165 | 0.248 |
+| 5 | $15 \times 15$ | 1.223 | 1.380 |
+| 6 | $20 \times 20$ | 4.855 | 6.497 |
+| 7 | $25 \times 25$ | 20.065 | 54.090 |
+
 
 ![A plot for each instance's runtime](Plot_of_calc_time.png)
 
