@@ -41,45 +41,47 @@ where `#` means that the given cell is blacked out.
 Let $C = \lbrace (i, j) \mid 0 \le i, j < n \rbrace$ be the set of cells in the $n \times n$ grid and the number inside them $a_{i, j}$ the number written in cell $c =(i, j)$
 The problem is encoded using two sets of variables:
 - $White_c$ means that cell $c$ is white. If $White_c$ is false the cell is black.
-- $Level_c^l$ represents whether the cell $c$ is on a level $l$ where $l = 0, ... \text{max_level}$ and $\text{max_level} = n^2 - 1$
+- $Level_c^l$ represents whether the cell $c$ is on a level $l$ where $l = 0, ... \mathit{max\_level}$ and $\mathit{max\_level} = n^2 - 1$
 
 Each variable is an integer
 - $White_c$ has IDs $1 \dots n^2$
-- $Level_c^l$ has IDs $n^2 + 1 \dots n² + (\text{max_level}+1)·n² = n^4 + n^2$
+- $Level_c^l$ has IDs $n^2 + 1 \dots n² + (\mathit{max\_level}+1)·n² = n^4 + n^2$
 
 #### Rules
 First let $N_c = \lbrace c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \rbrace$ be the set of cells $c'$ which are neighbours with the cell $c$.
 
 - **One number in each row and column:**
-$$\bigwedge_{\substack{c \ne c' \\ c, c' \text{ in the same row or column} \\ a_c = a_{c'}}} (\neg White_c \lor \neg White_{c'})$$
+$\bigwedge_{c \ne c',\ c,c' \text{ in the same row or column},\ a_c = a_{c'}} (\neg White_c \lor \neg White_{c'})$
 
 - **No neighbouring black cells:**
-$$\bigwedge_{\substack {c \ne c',\\ c' \in N_c}} (White_c \lor White_{c'})$$
+$\bigwedge_{c \ne c',\ c' \in N_c} (White_c \lor White_{c'})$
 
 - **Connectivity:**
 Exactly one cell is on level zero and every other white cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
 
     - At least one cell on level 0:
-    $$\bigvee_{c \in C} Level_c^0$$
+    $\bigvee_{c \in C} Level_c^0$
 
     - At most one cell on level 0:
-     $$\bigwedge_{c \ne c'} (\neg Level_c^0 \lor \neg Level_{c'}^0)$$
+    $\bigwedge_{c \ne c'} (\neg Level_c^0 \lor \neg Level_{c'}^0)$
 
     - Only white cells can be on a level:
-    $$\bigwedge_{c \in C} \bigwedge_{l=0}^{\text{max_level}} (\neg Level_c^l \lor White_c)$$
+    $\bigwedge_{c \in C} \bigwedge_{l=0}^{\mathit{max\_level}} (\neg Level_c^l \lor White_c)$
 
     - Every white cell is on at least one level:
-    $$\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{\text{max_level}} Level_c^l\right)$$
+    $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{\mathit{max\_level}} Level_c^l\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $$\bigwedge_{c \in C} \bigwedge_{l=1}^{\text{max_level}} \left(\neg Level_c^l \lor \bigvee_{c' \in N_c} Level_{c'}^{l-1}\right$$
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{\mathit{max\_level}} \left(\neg Level_c^l \lor \bigvee_{c' \in N_c} Level_{c'}^{l-1}\right)$
 
 Note that a cell can be on several levels at once. The levels only prove connectivity and are not necessarily shortest distances.
 
 ### User documentation
 
 Basic usage:
-```python3 src/main.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-p {0,1}]```
+```
+python3 src/main.py [-h] [-i INPUT] [-o OUTPUT] [-s SOLVER] [-v {0,1}] [-p {0,1}]
+```
 
 Command-line options:
 * `-h, --help` : Show a help message and exit.
@@ -87,7 +89,7 @@ Command-line options:
 * `-o OUTPUT, --output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula).
 * `-s SOLVER, --solver SOLVER` : The SAT solver to be used.
 * `-v {0,1}, --verb {0,1}` :  Verbosity of the SAT solver used.
-* `-p {0, 1} --print_variables {0, 1}` : Print out the variables `1` or not `0`.
+* `-p {0, 1}, --print_variables {0, 1}` : Print out the variables `1` or not `0`.
 
 ### Experiments
 
