@@ -28,14 +28,14 @@ One of the valid solutions for the instance above is:
 where `#` means that the given cell is blacked out.
 
 ### Encoding
-Let $C = \{(i, j) \mid 0 \le i, j < n\}$ be the set of cells in the $n \times n$ grid and the number inside them $a_{i, j}$ the number written in cell $(i, j)$
+Let $C = \{(i, j) \mid 0 \le i, j < n\}$ be the set of cells in the $n \times n$ grid and the number inside them $a_{i, j}$ the number written in cell $c =(i, j)$
 The problem is encoded using two sets of variables:
-- $White(i, j)$ means that cell $(i, j)$ is white. If $White(i, j)$ is false the cell is black.
-- $Level(i, j, l)$ represents whether the cell (i, j) is on a level $l$ where $l = 0, ... max\_level$ and $max\_level = n^2 - 1$
+- $White_c$ means that cell $c$ is white. If $White_c$ is false the cell is black.
+- $Level_{c,l}$ represents whether the cell $c$ is on a level $l$ where $l = 0, ... max\_level$ and $max\_level = n^2 - 1$
 
 Each variable is an integer
-- $White(i, j)$ has IDs $1 \dots n^2$
-- $Level(i, j, l)$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^4$
+- $White_c$ has IDs $1 \dots n^2$
+- $Level_{c, l}$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^4$
 
 #### Rules
 First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
