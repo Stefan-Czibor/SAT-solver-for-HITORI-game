@@ -111,6 +111,6 @@ Each solvable and unsolvable instance differs by only one cell.
 | 6 | $20 \times 20$ | 4.855 | 6.497 |
 | 7 | $25 \times 25$ | 20.065 | 54.090 |
 
-![A plot for each instance's runtime](Plot_for_calc_time.png)
+![A plot of each instance's runtime](Plot_of_calc_time.png)
 
 Looking at the data, we can make a guess that time grows exponentially with respect to the grid size. On grids up to size $15 \times 15$ there is almost no difference between solvable and unsolvable instances. However, on larger grids the solvable instance takes a lot more time to finish as the solver can detect a conflict sooner, than finding a right solution. 
