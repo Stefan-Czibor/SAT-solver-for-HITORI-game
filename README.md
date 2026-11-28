@@ -44,7 +44,7 @@ First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the se
 $\bigwedge_{\substack{c \ne c' \\ c, c' \text{ in the same row or column} \\ a_c = a_{c'}}} (\neg White_c \lor \neg White_{c'})$
 
 - **No neighbouring black cells:**
-$\bigwedge_{\substack {c \ne c',\\ c' \in N(c)}} (White_c \lor White_{c'})$
+$\bigwedge_{\substack {c \ne c',\\ c' \in N_c}} (White_c \lor White_{c'})$
 
 - **Connectivity:**
 Exactly one cells is on level zero and every other cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
@@ -62,7 +62,7 @@ Exactly one cells is on level zero and every other cell on level $l$ must have a
     $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_{c,l}\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N(c)} Level_{c',l-1}\right$
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N_c} Level_{c',l-1}\right)$
 
 ### User documentation
 
