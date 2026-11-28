@@ -1,6 +1,16 @@
 # SAT-solver-for-HITORI-game
 School project at the Charles University, Matfyz
 
+### Introduction
+The SAT solver used is [Glucose](https://www.labri.fr/perso/lsimon/research/glucose/), more specifically [Glucose 4.2.1](https://github.com/audemard/glucose/releases/tag/4.2.1). The source code is compiled using:
+
+```
+cmake .
+make
+```
+
+This example contains a compiled UNIX binary of the Glucose solver. For optimal experience, we encourage the user to compile the SAT solver themselves. Note that the solver, as well as the Python script, are assumed to work on UNIX-based systems. In case you prefer using Windows, we recommend to use WSL.
+
 ## Documentation
 
 ### Problem description
