@@ -35,7 +35,7 @@ The problem is encoded using two sets of variables:
 
 Each variable is an integer
 - $White(i, j)$ has IDs $1 \dots n^2$
-- $Level(i, j, l)$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^2 \cdot(n^2 + 1)$
+- $Level(i, j, l)$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^4$
 
 #### Rules
 First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
