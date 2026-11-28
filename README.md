@@ -72,7 +72,9 @@ Exactly one cell is on level zero and every other white cell on level $l$ must h
     $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_c^l\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_c^l \lor \bigvee_{c' \in N_c} Level_{c'}^{l-1}\right)$
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_c^l \lor \bigvee_{c' \in N_c} Level_{c'}^{l-1}\right$ 
+
+Note that a cell can be on several levels at once. The levels only prove connectivity and are not necessarily shortest distances.
 
 ### User documentation
 
@@ -81,7 +83,7 @@ Basic usage:
 
 Command-line options:
 * `-h, --help` : Show a help message and exit.
-* `-i INPUT, --input INPUT` : The instance file. Default: "input.in".
+* `-i INPUT, --input INPUT` : The instance file. Default: "instances/input-3by3-SAT.in".
 * `-o OUTPUT, --output OUTPUT` : Output file for the DIMACS format (i.e. the CNF formula).
 * `-s SOLVER, --solver SOLVER` : The SAT solver to be used.
 * `-v {0,1}, --verb {0,1}` :  Verbosity of the SAT solver used.
@@ -109,7 +111,6 @@ Each solvable and unsolvable instance differs by only one cell.
 | 6 | $20 \times 20$ | 4.855 | 6.497 |
 | 7 | $25 \times 25$ | 20.065 | 54.090 |
 
-
-![A plot for each instance's runtime](Plot_of_calc_time.png)
+![A plot for each instance's runtime](Plot_for_calc_time.png)
 
 Looking at the data, we can make a guess that time grows exponentially with respect to the grid size. On grids up to size $15 \times 15$ there is almost no difference between solvable and unsolvable instances. However, on larger grids the solvable instance takes a lot more time to finish as the solver can detect a conflict sooner, than finding a right solution. 
