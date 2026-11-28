@@ -41,11 +41,11 @@ where `#` means that the given cell is blacked out.
 Let $C = \{(i, j) \mid 0 \le i, j < n\}$ be the set of cells in the $n \times n$ grid and the number inside them $a_{i, j}$ the number written in cell $c =(i, j)$
 The problem is encoded using two sets of variables:
 - $White_c$ means that cell $c$ is white. If $White_c$ is false the cell is black.
-- $Level_{c,l}$ represents whether the cell $c$ is on a level $l$ where $l = 0, ... max\_level$ and $max\_level = n^2 - 1$
+- $Level_c^l$ represents whether the cell $c$ is on a level $l$ where $l = 0, ... max\_level$ and $max\_level = n^2 - 1$
 
 Each variable is an integer
 - $White_c$ has IDs $1 \dots n^2$
-- $Level_{c, l}$ has IDs $n^2 + 1 \dots n² + (max\_level+1)·n² = n^4 + n^2$
+- $Level_c^l$ has IDs $n^2 + 1 \dots n² + (max\_level+1)·n² = n^4 + n^2$
 
 #### Rules
 First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
@@ -60,19 +60,19 @@ $\bigwedge_{\substack {c \ne c',\\ c' \in N_c}} (White_c \lor White_{c'})$
 Exactly one cell is on level zero and every other white cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
 
     - At least one cell on level 0:
-    $\bigvee_{c \in C} Level_{c, 0}$
+    $\bigvee_{c \in C} Level_c^0$
 
     - At most one cell on level 0:
-     $\bigwedge_{c \ne c'} (\neg Level_{c,0} \lor \neg Level_{c',0})$
+     $\bigwedge_{c \ne c'} (\neg Level_c^0 \lor \neg Level_{c'}^0)$
 
     - Only white cells can be on a level:
-    $\bigwedge_{c \in C} \bigwedge_{l=0}^{max\_level} (\neg Level_{c,l} \lor White_c)$
+    $\bigwedge_{c \in C} \bigwedge_{l=0}^{max\_level} (\neg Level_c^l \lor White_c)$
 
     - Every white cell is on at least one level:
-    $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_{c,l}\right)$
+    $\bigwedge_{c \in C} \left(\neg White_c \lor \bigvee_{l=0}^{max\_level} Level_c^l\right)$
 
     - Cell on level $l \ge 1$ has a neighbour on level $l-1$:
-    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_{c,l} \lor \bigvee_{c' \in N_c} Level_{c',l-1}\right)$
+    $\bigwedge_{c \in C} \bigwedge_{l=1}^{max\_level} \left(\neg Level_c^l \lor \bigvee_{c' \in N_c} Level_{c'}^{l-1}\right)$
 
 ### User documentation
 
