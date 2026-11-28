@@ -76,3 +76,21 @@ Command-line options:
 * `-s SOLVER, --solver SOLVER` : The SAT solver to be used.
 * `-v {0,1}, --verb {0,1}` :  Verbosity of the SAT solver used.
 * `-p {0, 1} --print_variables {0, 1}` : Print out the variables `1` or not `0`.
+
+### Experiments
+
+All instances are in the `instances` folder.
+
+- `input-3by3-SAT.in`: A small satisfiable $3 \times 3$ instance, easy to analyse by hand.
+- `input-3by3-UNSAT.in`: A small unsatisfiable $3 \times 3$ instance, easy to analyse by hand.
+- `input-25by25-SAT.in`: A satisfiable $25 \times 25$ instance that takes approximately 54s to solve on my machine.
+
+Experiments were run on Apple Macbook Air M5 10-core CPU, 10-core GPU, 24GB Unified Memory. Time was measured by the [glucose](https://github.com/audemard/glucose/) solver.
+
+Each solvable and unsolvable instance differs by only one cell.
+
+![A table for each instance's runtime](Runtime.pdf)
+
+![A plot for each instance's runtime](Plot_for_calc_time.png)
+
+Looking at the data, we can make a guess that time grows exponentially with respect to the grid size. On grids up to size $15 \times 15$ there is almost no difference between solvable and unsolvable instances. However, on larger grids the solvable instance takes a lot more time to finish as the solver can detect a conflict sooner, than finding a right solution. 
