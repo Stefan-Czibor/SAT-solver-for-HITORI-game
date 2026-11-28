@@ -299,8 +299,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "-p",
         "--print_variables",
-        default=False,
-        type=bool,
+        default=0,
+        type=int,
         help="Print variables of the SAT model"
     )
 
@@ -313,4 +313,8 @@ if __name__ == "__main__":
 
     result = call_solver(cnf, variable_count, len(cnf), arguments.verb, arguments.solver, arguments.output)
 
-    print_result(result, grid, grid_size, arguments.print_variables)
+    print_var = True
+    if arguments.print_variables == 0:
+        print_var = False
+
+    print_result(result, grid, grid_size, print_var)
