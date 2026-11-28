@@ -34,8 +34,8 @@ The problem is encoded using two sets of variables:
 - $Level(i, j, l)$ represents whether the cell (i, j) is on a level $l$ where $l = 0, ... max\_level$ and $max\_level = n^2 - 1$
 
 Each variable is an integer
-- $White(i, j)$ has ID's $1 \dots n^2$
-- $Level(i, j, l)$ has ID's $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^2 \cdot(n^2 + 1)$
+- $White(i, j)$ has IDs $1 \dots n^2$
+- $Level(i, j, l)$ has IDs $n^2 + 1 \dots n^2 \cdot(max\_level + 1)$ $\equiv$ $n^2 + 1 \dots n^2 \cdot(n^2 + 1)$
 
 #### Rules
 First let $N_c = \{c'= (i', j') \in C \mid |i' - i| + |j' - j| = 1 \}$ be the set of cells $c'$ which are neighbours with the cell $c$.
@@ -47,7 +47,7 @@ $\bigwedge_{\substack{c \ne c' \\ c, c' \text{ in the same row or column} \\ a_c
 $\bigwedge_{\substack {c \ne c',\\ c' \in N_c}} (White_c \lor White_{c'})$
 
 - **Connectivity:**
-Exactly one cells is on level zero and every other cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
+Exactly one cell is on level zero and every other white cell on level $l$ must have a neighbour on level $l-1$. From an arbitrary $white$ cell following the neighbour nodes you can always get to the $0 \ level\  node$.
 
     - At least one cell on level 0:
     $\bigvee_{c \in C} Level_{c, 0}$
