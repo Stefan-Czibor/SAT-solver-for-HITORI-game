@@ -267,7 +267,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "-i",
         "--input",
-        default="instances/input-6by6.in",
+        default="instances/input-3by3-SAT.in",
         type=str,
         help="The instance file."
     )
