@@ -136,9 +136,8 @@ def at_most_one_on_level_0_sub_rule(grid_size, cells, cell_count):
     clauses = []
 
     for x in range(cell_count):
-        for y in range(cell_count):
-            if x == y:
-                continue
+        for y in range(x + 1, cell_count):
+            
 
             ix, jx = cells[x]
             iy, jy = cells[y]
@@ -157,16 +156,16 @@ def occurrence_rule(grid_size, instance):
     for i in range(grid_size):
         for j in range(grid_size):
             # now for each element we have to check the other ones in the row
-            for k in range(grid_size):            
-                if j != k and instance[i][j] == instance[i][k]:
+            for k in range(j + 1, grid_size):            
+                if instance[i][j] == instance[i][k]:
                     occurrence_cnf.append([-assign_ID2pos(grid_size, i, j), -assign_ID2pos(grid_size, i, k), 0])
 
     # Check the column
     for i in range(grid_size):
         for j in range(grid_size):
             # now for each element we have to check the other ones in the column
-            for k in range(grid_size):            
-                if i != k and instance[i][j] == instance[k][j]:
+            for k in range(i + 1, grid_size):            
+                if instance[i][j] == instance[k][j]:
                     occurrence_cnf.append([-assign_ID2pos(grid_size, i, j), -assign_ID2pos(grid_size, k, j), 0])
 
     return occurrence_cnf
